@@ -4,4 +4,7 @@
 
 options(
   "is-main": true,
+  "import": [
+    "moonbitlang/x/sys",
+  ]
 )
