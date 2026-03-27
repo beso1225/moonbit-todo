@@ -4,4 +4,11 @@
 
 options(
   "is-main": true,
+  "import": [
+    "moonbitlang/x/sys",
+    {
+      "path": "beso1225/todo",
+      "alias": "todo"
+    }
+  ]
 )
