@@ -1,0 +1,12 @@
+[
+  {
+    "id": "1",
+    "description": "First task",
+    "completed": false
+  },
+  {
+    "id": "2",
+    "description": "Second task",
+    "completed": false
+  }
+]

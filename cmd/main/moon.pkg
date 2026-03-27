@@ -2,13 +2,11 @@
 //   "beso1225/todo" @lib,
 // }
 
+import {
+  "moonbitlang/x/sys",
+  "beso1225/todo" @todo,
+}
+
 options(
   "is-main": true,
-  "import": [
-    "moonbitlang/x/sys",
-    {
-      "path": "beso1225/todo",
-      "alias": "todo"
-    }
-  ]
 )
