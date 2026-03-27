@@ -4,7 +4,7 @@
 /// Run with `moon run cmd/main` from the project root.
 fn main {
   // get command-line arguments as an array of strings
-  let args = @sys.get_cli_args();
+  let args = @sys.get_cli_args()
   if args.length() < 2 {
     println("Usage: todo <command> [args...]")
     return
@@ -27,7 +27,9 @@ fn main {
       return
     }
     let task_id = args[2]
-    let msg = @todo.complete_task(task_id).or_else(() => "Failed to complete task")
+    let msg = @todo.complete_task(task_id).or_else(() => {
+      "Failed to complete task"
+    })
     println(msg)
   } else {
     println("Unknown command: \{command}")
