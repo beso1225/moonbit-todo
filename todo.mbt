@@ -60,6 +60,7 @@ fn json_to_tasks(json : Json) -> Array[TodoItem] {
   tasks
 }
 
+///|
 fn tasks_to_json(tasks : Array[TodoItem]) -> String {
   let items = []
   for task in tasks {
