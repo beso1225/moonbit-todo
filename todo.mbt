@@ -93,5 +93,31 @@ pub fn list_tasks() -> Result[String, String] {
 
 ///|
 pub fn complete_task(task_id : String) -> Result[String, String] {
-  Ok("")
+  let tasks = try {
+    let content = @fs.read_file_to_string(file_path)
+    let json = @json.parse(content)
+    json_to_tasks(json)
+  } catch {
+    _ => []
+  }
+
+  if not(tasks.any(fn(task) { task.id == task_id })) {
+    return Err("Error: Task ID \{task_id} not found.")
+  }
+
+  let updated_tasks = tasks.map(fn(task) {
+    if task.id == task_id {
+      { id: task.id, description: task.description, completed: true }
+    } else {
+      task
+    }
+  })
+
+  let json_content = tasks_to_json(updated_tasks)
+  try {
+    @fs.write_string_to_file(file_path, json_content)
+    Ok("Task \{task_id} marked as completed")
+  } catch {
+    _ => Err("Error: Failed to write to file")
+  }
 }
