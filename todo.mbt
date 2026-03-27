@@ -73,7 +73,22 @@ fn tasks_to_json(tasks : Array[TodoItem]) -> String {
 
 ///|
 pub fn list_tasks() -> Result[String, String] {
-  Ok("")
+  let tasks = try {
+    let content = @fs.read_file_to_string(file_path)
+    let json = @json.parse(content)
+    json_to_tasks(json)
+  } catch {
+    _ => []
+  }
+  if tasks.length() == 0 {
+    return Ok("No tasks found.")
+  }
+  let lines = []
+  for task in tasks {
+    let status = if task.completed { "[✓]" } else { "[ ]" }
+    lines.push("\{status} \{task.id}. \{task.description}")
+  }
+  Ok(lines.join("\n"))
 }
 
 ///|
