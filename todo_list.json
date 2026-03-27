@@ -1,7 +1,12 @@
 [
   {
     "id": "1",
-    "description": "Buy groceries",
+    "description": "First task",
+    "completed": false
+  },
+  {
+    "id": "2",
+    "description": "Second task",
     "completed": false
   }
 ]

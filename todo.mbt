@@ -7,7 +7,7 @@ struct TodoItem {
   id : String
   description : String
   completed : Bool
-}
+} derive(Show)
 
 ///|
 let file_path = "todo_list.json"
